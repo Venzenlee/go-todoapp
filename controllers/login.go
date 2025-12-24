@@ -25,9 +25,17 @@ func Login(c *gin.Context) {
 		c.JSON(http.StatusUnauthorized, gin.H{"error": "no val pass"})
 		return
 	}
+	//generate jwt 
+	tokenString, err := GenerateJWT(user.UserID, user.Role)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to generate token"})
+		return
+	}
 	
-	c.JSON(http.StatusOK, gin.H{"message": "login sucs",
-"username": user.Username,
-"email": user.Email,
+	c.JSON(http.StatusOK, gin.H{
+		"message": "login sucs",
+		"token": tokenString,
+        "username": user.Username,
+        "email": user.Email,
 })
 }

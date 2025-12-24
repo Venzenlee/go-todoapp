@@ -10,4 +10,5 @@ type User struct {
 	Email     string    `gorm:"unique;not null" json:"email"`
 	Password  string    `gorm:"column" json:"-"`
 	CreatedAt time.Time `gorm:"autoCreateTime" json:"created_at"`
+    Role     string     `gorm:"default:'user'" json:"role"`
 }

@@ -16,8 +16,6 @@ func SetupRoutes() *gin.Engine {
 	r.POST("/login", controllers.Login)
 
 	//middelware authorization 
-	api := r.Group("/aa")
-	api.Use(middleware.Middleware())
-	api.GET("/tt", controllers.GetTasks)
+r.GET("/tt", middleware.Middleware(), controllers.GetTask)
 	return r
 }
